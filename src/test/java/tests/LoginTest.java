@@ -10,9 +10,10 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
+import static base.BaseAPI.setup;
 import static io.restassured.RestAssured.given;
 
-public class LoginTest extends BaseAPI {
+public class LoginTest extends BaseAPI{
 
     @BeforeClass
     public void setupTest() {
@@ -23,13 +24,14 @@ public class LoginTest extends BaseAPI {
     public void loginAPI() {
 
         String requestBody = "{\n" +
-                "\"username\":\"8811111112\",\n" +
+                "\"mobile\":\"8811111112\",\n" +
                 "\"password\":\"LocalByPass\"\n" +
                 "}";
 
         RequestSpecification rs = RestAssured.given();
 
         rs.contentType(ContentType.JSON);
+
         rs.body(requestBody).log().all();
 
         Response response = rs.post("/api/gtw/v2/auth/login");
